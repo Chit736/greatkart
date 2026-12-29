@@ -1,0 +1,100 @@
+
+<!-- View.py
+
+# _cart_id
+# 1. request.session.session_key ကို ယူ
+# 2. session_key မရှိလား စစ်
+#    → မရှိရင် request.session.create() နဲ့ အသစ်ဖန်တီး
+# 3. session_key ကို ပြန်ပေး
+
+# add_cart
+# 1. request.method == 'POST' လား စစ်
+#    → POST ဆိုရင်:
+#       a. request.POST ထဲက key-value အားလုံးကို loop ပတ်
+#       b. key = variation_category, value = variation_value နဲ့
+#          Variation ရှာ (__iexact သုံး)
+#       c. ရှာတွေ့ရင် print (စမ်းသပ်ဖို့)
+#       d. မတွေ့ရင် pass (ကျော်သွား)
+
+# 2. product_id နဲ့ Product ကို ရှာ
+
+# 3. session key နဲ့ Cart ရှာ
+#    → မရှိရင် Cart အသစ်ဖန်တီး
+#    → cart.save()
+
+# 4. ဒီ product က ဒီ cart ထဲမှာ ရှိပြီးသားလား ရှာ
+#    → ရှိရင်:
+#       a. cart_item.quantity += 1
+#       b. cart_item.save()
+#    → မရှိရင်:
+#       a. CartItem အသစ်ဖန်တီး (quantity=1)
+#       b. cart_item.save()
+
+# 5. 'cart' URL ကို redirect
+
+# remove_cart
+# 1. session key နဲ့ Cart ကို ယူ
+
+# 2. product_id နဲ့ Product ကို ရှာ
+#    → မတွေ့ရင် 404 error (get_object_or_404)
+
+# 3. ဒီ product က ဒီ cart ထဲက CartItem ကို ရှာ
+
+# 4. cart_item.quantity > 1 လား စစ်
+#    → ပိုရင်:
+#       a. cart_item.quantity -= 1
+#       b. cart_item.save()
+#    → ၁ ခုပဲဆိုရင်:
+#       a. cart_item.delete()
+
+# 5. 'cart' URL ကို redirect
+
+# remove_cart_item
+# 1. session key နဲ့ Cart ကို ယူ
+
+# 2. product_id နဲ့ Product ကို ရှာ
+#    → မတွေ့ရင် 404 error
+
+# 3. ဒီ product က ဒီ cart ထဲက CartItem ကို ရှာ
+
+# 4. cart_item.delete() (လုံးဝဖျက်)
+
+# 5. 'cart' URL ကို redirect
+
+# cart
+# 1. total = 0, quantity = 0, tax = 0, grand_total = 0 စတင်
+
+# 2. session key နဲ့ Cart ကို ရှာ
+#    → မရှိရင် except ကို ရောက်
+
+# 3. ဒီ cart ရဲ့ active CartItem တွေကို ယူ (is_active=True)
+
+# 4. cart_items ကို loop ပတ်
+#    → total += (product.price × quantity)
+#    → quantity += cart_item.quantity
+#    → tax = (2 × total) / 100
+#    → grand_total = total + tax
+
+# 5. Cart မရှိရင် (except Cart.DoesNotExist):
+#    → cart_items = [] (ဗလာ list)
+
+# 6. context dictionary ဆောက်
+#    (total, quantity, cart_items, tax, grand_total)
+
+# 7. 'store/cart.html' ကို context နဲ့ render -->
+
+
+<!-- =============================================================================== -->
+
+<!-- context_processor
+ 
+#     1. cart_count = 0 စတင်
+# 2. URL မှာ 'admin' ပါလား စစ်
+#    → ပါရင် {} ပြန် (ဘာမှ မလုပ်)
+# 3. မပါရင်:
+#    a. session key နဲ့ Cart ရှာ
+#    b. ဒီ Cart ရဲ့ CartItem တွေ ယူ
+#    c. Loop ပတ်ပြီး quantity ပေါင်း
+# 4. {'cart_count': ...} ပြန် -->
+
+=====================================================================
